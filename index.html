@@ -6,7 +6,7 @@
 <title>MAVYROSHOP - De tudo um pouco</title>
 <style>
   *{box-sizing:border-box} body{font-family:Arial,sans-serif;margin:0;background:#f5f5f5;padding-bottom:80px}
-  header{background:#111;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+  header{background:#111;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
   header h1{margin:0;font-size:22px;letter-spacing:2px} header h1 span{color:#ffd700}
   #cartBtn{background:#ffd700;border:none;padding:10px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
   .banner{background:#ffd700;text-align:center;padding:10px;font-weight:bold;font-size:13px}
@@ -14,10 +14,9 @@
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
   .card{background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
   .card img{width:100%;border-radius:10px;height:140px;object-fit:cover}
-  .card h3{font-size:14px;margin:8px 0 2px;min-height:34px} .card .cat{font-size:11px;color:#888}
+  .card h3{font-size:14px;margin:8px 0 2px;min-height:34px} .card .cat{font-size:11px;color:#888;text-transform:capitalize}
   .old{color:#999;text-decoration:line-through;font-size:12px} .price{font-size:19px;font-weight:bold;margin:4px 0}
   .add{background:#111;color:#fff;border:none;width:100%;padding:11px;border-radius:8px;font-weight:bold;cursor:pointer}
-  .add:active{background:#333}
   #overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20}
   #cartDrawer{position:fixed;top:0;right:0;width:92%;max-width:380px;height:100%;background:#fff;z-index:30;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
   #cartDrawer.open{transform:translateX(0)} #overlay.show{display:block}
@@ -26,12 +25,14 @@
   .item{display:flex;gap:10px;margin-bottom:12px;border-bottom:1px solid #f0f0f0;padding-bottom:10px}
   .item img{width:60px;height:60px;object-fit:cover;border-radius:8px}
   .item-info{flex:1} .item-info b{font-size:13px}
-  .qty{display:flex;gap:8px;align-items:center;margin-top:6px} .qty button{width:26px;height:26px;border-radius:50%;border:1px solid #ddd;background:#fff}
-  .cartFoot{padding:14px;border-top:1px solid #eee}
-  .totalRow{display:flex;justify-content:space-between;margin:4px 0;font-size:14px} .totalRow.big{font-weight:bold;font-size:17px}
+  .qty{display:flex;gap:8px;align-items:center;margin-top:6px} .qty button{width:26px;height:26px;border-radius:50%;border:1px solid #ddd;background:#fff;font-weight:bold}
+  .remove{color:red;font-size:12px;background:none;border:none;cursor:pointer;padding:0;margin-top:4px}
+  .cartFoot{padding:14px;border-top:1px solid #eee;background:#fff}
+  .totalRow{display:flex;justify-content:space-between;margin:5px 0;font-size:14px} .totalRow.big{font-weight:bold;font-size:18px;border-top:1px dashed #ddd;padding-top:8px}
   .payBtn{width:100%;padding:14px;border:none;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:8px}
-  .payPix{background:#009EE3;color:#fff} .payZap{background:#25D366;color:#fff}
+  .payZap{background:#25D366;color:#fff} .payPix{background:#009EE3;color:#fff}
   .empty{text-align:center;color:#999;padding:30px 0}
+  input{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin-top:8px;font-size:14px}
   .zapFloat{position:fixed;bottom:16px;right:16px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;z-index:15;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 </style>
 </head>
@@ -39,7 +40,7 @@
 
 <header>
   <h1>MAVYRO<span>SHOP</span></h1>
-  <button id="cartBtn" onclick="toggleCart(true)">🛒 Carrinho (<span id="cartCount">0</span>)</button>
+  <button id="cartBtn" onclick="toggleCart(true)">🛒 Carrinho (<span id="cartCount">0</span>) - <span id="headerTotal">R$ 0,00</span></button>
 </header>
 
 <div class="banner">🔥 FRETE GRÁTIS acima de R$ 199 • Pix ou Cartão • Envio para todo o Brasil</div>
@@ -61,17 +62,22 @@
   <div class="cartHead"><b>Seu Carrinho</b><button onclick="toggleCart(false)" style="border:none;background:none;font-size:20px">✕</button></div>
   <div class="cartItems" id="cartItems"></div>
   <div class="cartFoot">
-    <div class="totalRow"><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div>
+    <input id="nomeCliente" placeholder="Seu nome*">
+    <input id="enderecoCliente" placeholder="Seu endereço / bairro para entrega">
+    <div class="totalRow" style="margin-top:12px"><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div>
     <div class="totalRow"><span>Frete</span><span id="frete">R$ 0,00</span></div>
     <div class="totalRow big"><span>Total</span><span id="total">R$ 0,00</span></div>
     <div id="freteMsg" style="font-size:12px;color:green;margin-top:4px"></div>
+    <button class="payBtn payZap" onclick="checkoutZap()">📲 FINALIZAR PEDIDO NO WHATSAPP</button>
     <button class="payBtn payPix" onclick="checkoutPix()">💳 PAGAR AGORA COM PIX / CARTÃO</button>
-    <button class="payBtn payZap" onclick="checkoutZap()">Finalizar pelo WhatsApp</button>
-    <p style="font-size:11px;color:#888;text-align:center">Pagamento seguro • Seus dados protegidos<br>WhatsApp: (71) 99392-3598</p>
+    <p style="font-size:11px;color:#888;text-align:center">Ao finalizar, seu pedido chega prontinho no WhatsApp da loja<br>WhatsApp: (71) 99392-3598</p>
   </div>
 </div>
 
 <script>
+const WHATSAPP_LOJA = "5571993923598";
+const LINK_MERCADO_PAGO = "https://link.mercadopago.com.br/mavyroshop";
+
 const products = [
   {id:1, name:"Fone Bluetooth Pro", cat:"eletronicos", price:129.90, old:199.90, img:"https://via.placeholder.com/300x300?text=Fone"},
   {id:2, name:"Smartwatch Ultra", cat:"eletronicos", price:229.90, old:349.90, img:"https://via.placeholder.com/300x300?text=Smartwatch"},
@@ -86,6 +92,8 @@ const products = [
 ];
 let cart = [];
 let currentFilter = 'todos';
+const fmt = v => 'R$ ' + v.toFixed(2).replace('.',',');
+
 function renderProducts(){
   const grid = document.getElementById('products');
   grid.innerHTML = '';
@@ -95,8 +103,8 @@ function renderProducts(){
       <img src="${p.img}">
       <div class="cat">${p.cat}</div>
       <h3>${p.name}</h3>
-      <div class="old">De R$ ${p.old.toFixed(2).replace('.',',')}</div>
-      <div class="price">R$ ${p.price.toFixed(2).replace('.',',')}</div>
+      <div class="old">De ${fmt(p.old)}</div>
+      <div class="price">${fmt(p.price)}</div>
       <button class="add" onclick="addToCart(${p.id})">+ Adicionar</button>
     </div>`;
   });
@@ -118,41 +126,58 @@ function changeQty(id, delta){
   if(item.qty<=0) cart = cart.filter(i=>i.id!==id);
   renderCart();
 }
+function removeItem(id){ cart = cart.filter(i=>i.id!==id); renderCart(); }
+function getTotals(){
+  const sub = cart.reduce((s,ci)=> s + products.find(p=>p.id===ci.id).price * ci.qty, 0);
+  const frete = sub===0 ? 0 : (sub>=199 ? 0 : 19.90);
+  return { sub, frete, total: sub + frete };
+}
 function renderCart(){
   const box = document.getElementById('cartItems');
   const count = cart.reduce((s,i)=>s+i.qty,0);
+  const { sub, frete, total } = getTotals();
   document.getElementById('cartCount').innerText = count;
-  if(cart.length===0){ box.innerHTML = '<div class="empty">Seu carrinho está vazio<br>Adicione um produto 👆</div>'; }
-  else{
-    box.innerHTML = '';
-    cart.forEach(ci=>{
-      const p = products.find(x=>x.id===ci.id);
-      box.innerHTML += `<div class="item"><img src="${p.img}"><div class="item-info"><b>${p.name}</b><div>R$ ${p.price.toFixed(2).replace('.',',')}</div><div class="qty"><button onclick="changeQty(${p.id},-1)">-</button><span>${ci.qty}</span><button onclick="changeQty(${p.id},1)">+</button></div></div></div>`;
-    });
-  }
-  const sub = cart.reduce((s,ci)=> s + products.find(p=>p.id===ci.id).price * ci.qty, 0);
-  const frete = sub===0 ? 0 : (sub>=199 ? 0 : 19.90);
-  const total = sub + frete;
-  document.getElementById('subtotal').innerText = 'R$ ' + sub.toFixed(2).replace('.',',');
-  document.getElementById('frete').innerText = frete===0 ? 'GRÁTIS' : 'R$ ' + frete.toFixed(2).replace('.',',');
-  document.getElementById('total').innerText = 'R$ ' + total.toFixed(2).replace('.',',');
-  document.getElementById('freteMsg').innerText = sub>=199 ? '🎉 Você ganhou FRETE GRÁTIS!' : sub>0 ? `Faltam R$ ${(199-sub).toFixed(2).replace('.',',')} para frete grátis` : '';
+  document.getElementById('headerTotal').innerText = fmt(total);
+  document.getElementById('subtotal').innerText = fmt(sub);
+  document.getElementById('frete').innerText = frete===0 ? (sub>0 ? 'GRÁTIS' : fmt(0)) : fmt(frete);
+  document.getElementById('total').innerText = fmt(total);
+  document.getElementById('freteMsg').innerText = sub>=199 ? '🎉 Você ganhou FRETE GRÁTIS!' : sub>0 ? `Faltam ${fmt(199-sub)} para frete grátis` : '';
+  if(cart.length===0){ box.innerHTML = '<div class="empty">Seu carrinho está vazio<br>Adicione um produto 👆</div>'; return; }
+  box.innerHTML = '';
+  cart.forEach(ci=>{
+    const p = products.find(x=>x.id===ci.id);
+    box.innerHTML += `<div class="item"><img src="${p.img}"><div class="item-info"><b>${p.name}</b><div>${fmt(p.price)} cada</div><div style="font-weight:bold">${fmt(p.price*ci.qty)}</div><div class="qty"><button onclick="changeQty(${p.id},-1)">-</button><span>${ci.qty}</span><button onclick="changeQty(${p.id},1)">+</button></div><button class="remove" onclick="removeItem(${p.id})">Remover</button></div></div>`;
+  });
 }
 function toggleCart(open){
   document.getElementById('cartDrawer').classList.toggle('open', open);
   document.getElementById('overlay').classList.toggle('show', open);
 }
-function checkoutPix(){
-  if(cart.length===0){ alert('Adicione um produto primeiro'); return; }
-  const seuLinkMercadoPago = "https://link.mercadopago.com.br/mavyroshop";
-  window.open(seuLinkMercadoPago, '_blank');
-}
+
+// AQUI QUE MANDA A MSG PRA VOCÊ COM PRODUTO + VALOR
 function checkoutZap(){
   if(cart.length===0){ alert('Adicione um produto primeiro'); return; }
-  let msg = "Olá MAVYROSHOP! Quero comprar:%0A";
-  cart.forEach(ci=>{ const p=products.find(x=>x.id===ci.id); msg += `- ${p.name} x${ci.qty} = R$ ${(p.price*ci.qty).toFixed(2)}%0A`; });
-  msg += `Total: ${document.getElementById('total').innerText}`;
-  window.open("https://wa.me/5571993923598?text="+msg, "_blank");
+  const nome = document.getElementById('nomeCliente').value.trim();
+  const endereco = document.getElementById('enderecoCliente').value.trim();
+  if(!nome){ alert('Coloca seu nome pra finalizar 🙂'); document.getElementById('nomeCliente').focus(); return; }
+  const { sub, frete, total } = getTotals();
+  let msg = `*NOVO PEDIDO - MAVYROSHOP*%0A%0A`;
+  msg += `*Cliente:* ${nome}%0A`;
+  if(endereco) msg += `*Endereço:* ${endereco}%0A`;
+  msg += `%0A*Produtos que ele quer:*%0A`;
+  cart.forEach(ci=>{
+    const p = products.find(x=>x.id===ci.id);
+    msg += `• ${p.name} x${ci.qty} = ${fmt(p.price*ci.qty)}%0A`;
+  });
+  msg += `%0A*Subtotal:* ${fmt(sub)}%0A`;
+  msg += `*Frete:* ${frete===0 ? 'GRÁTIS' : fmt(frete)}%0A`;
+  msg += `*VALOR TOTAL: ${fmt(total)}*%0A%0A`;
+  msg += `Quero confirmar meu pedido!`;
+  window.open(`https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+function checkoutPix(){
+  if(cart.length===0){ alert('Adicione um produto primeiro'); return; }
+  window.open(LINK_MERCADO_PAGO, '_blank');
 }
 renderProducts(); renderCart();
 </script>
