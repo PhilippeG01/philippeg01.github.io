@@ -3,117 +3,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAVYRO - Luxo & Estilo | Loja Oficial</title>
+<title>MAVYROSHOP - De tudo um pouco</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#000;color:#fff;padding-bottom:90px}
-header{background:#000;padding:18px 15px;text-align:center;border-bottom:1px solid #c9a227;position:sticky;top:0;z-index:20}
-header h1{font-size:42px;letter-spacing:8px;color:#d4af37}
-header p{color:#aaa;letter-spacing:3px;font-size:11px}
-.topbar{background:#d4af37;color:#000;text-align:center;padding:8px;font-size:13px;font-weight:bold}
-.search{padding:15px;text-align:center}
-.search input{width:92%;max-width:520px;padding:14px 18px;border-radius:25px;border:1px solid #d4af37;background:#111;color:#fff;outline:none;font-size:16px}
-.cats{display:flex;gap:8px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:0 15px 10px;scrollbar-width:none}
-.cats::-webkit-scrollbar{display:none}
-.cats button{background:#111;border:1px solid #333;color:#fff;padding:10px 16px;border-radius:20px;white-space:nowrap}
-.cats button.active{background:#d4af37;color:#000;font-weight:bold}
-.banner{background:linear-gradient(135deg,#d4af37,#7a5c00,#000);padding:35px 20px;text-align:center;margin:5px 15px 15px;border-radius:18px}
-.banner h2{font-size:30px;line-height:1.1}
-.banner p{margin:10px 0}
-.banner a{display:inline-block;background:#fff;color:#000;padding:13px 28px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:8px}
-.badge{background:#25D366;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;display:inline-block}
-.sec{padding:5px 18px;font-size:20px;font-weight:bold;color:#d4af37;margin-top:10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:12px 15px}
-.card{background:#111;border:1px solid #222;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:13px;position:relative}
-.card img{width:100%;height:175px;object-fit:cover}
-.card h3{margin:9px 8px 4px;font-size:14px;min-height:36px;line-height:1.2}
-.card .old{color:#777;text-decoration:line-through;font-size:12px}
-.card .price{color:#d4af37;font-weight:bold;font-size:18px}
-.card .pix{color:#aaa;font-size:11px}
-.card a{display:inline-block;background:#d4af37;color:#000;text-decoration:none;padding:10px 18px;border-radius:20px;font-weight:bold;margin-top:8px;font-size:14px}
-.off{position:absolute;top:8px;left:8px;background:#ff0000;color:#fff;font-size:11px;font-weight:bold;padding:4px 8px;border-radius:10px}
-.info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:15px;text-align:center}
-.info div{background:#111;padding:14px 5px;border-radius:12px;font-size:12px;line-height:1.4}
-.info b{color:#d4af37;display:block;font-size:14px}
-footer{text-align:center;padding:25px 15px;color:#888;font-size:13px;line-height:1.8}
-footer a{color:#d4af37;text-decoration:none}
-.wpp{position:fixed;bottom:14px;left:14px;right:14px;background:#25D366;color:#fff;text-align:center;padding:15px;border-radius:30px;font-weight:bold;text-decoration:none;font-size:17px;z-index:30;box-shadow:0 5px 20px rgba(0,0,0,.6)}
+  *{box-sizing:border-box} body{font-family:Arial,sans-serif;margin:0;background:#f5f5f5;padding-bottom:80px}
+  header{background:#111;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+  header h1{margin:0;font-size:22px;letter-spacing:2px} header h1 span{color:#ffd700}
+  #cartBtn{background:#ffd700;border:none;padding:10px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+  .banner{background:#ffd700;text-align:center;padding:10px;font-weight:bold;font-size:13px}
+  .cats{display:flex;gap:8px;overflow-x:auto;padding:12px} .cats button{white-space:nowrap;border:1px solid #111;background:#fff;padding:8px 14px;border-radius:20px;cursor:pointer} .cats button.active{background:#111;color:#fff}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
+  .card{background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .card img{width:100%;border-radius:10px;height:140px;object-fit:cover}
+  .card h3{font-size:14px;margin:8px 0 2px;min-height:34px} .card .cat{font-size:11px;color:#888}
+  .old{color:#999;text-decoration:line-through;font-size:12px} .price{font-size:19px;font-weight:bold;margin:4px 0}
+  .add{background:#111;color:#fff;border:none;width:100%;padding:11px;border-radius:8px;font-weight:bold;cursor:pointer}
+  .add:active{background:#333}
+  #overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20}
+  #cartDrawer{position:fixed;top:0;right:0;width:92%;max-width:380px;height:100%;background:#fff;z-index:30;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
+  #cartDrawer.open{transform:translateX(0)} #overlay.show{display:block}
+  .cartHead{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+  .cartItems{flex:1;overflow:auto;padding:12px}
+  .item{display:flex;gap:10px;margin-bottom:12px;border-bottom:1px solid #f0f0f0;padding-bottom:10px}
+  .item img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+  .item-info{flex:1} .item-info b{font-size:13px}
+  .qty{display:flex;gap:8px;align-items:center;margin-top:6px} .qty button{width:26px;height:26px;border-radius:50%;border:1px solid #ddd;background:#fff}
+  .cartFoot{padding:14px;border-top:1px solid #eee}
+  .totalRow{display:flex;justify-content:space-between;margin:4px 0;font-size:14px} .totalRow.big{font-weight:bold;font-size:17px}
+  .payBtn{width:100%;padding:14px;border:none;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:8px}
+  .payPix{background:#009EE3;color:#fff} .payZap{background:#25D366;color:#fff}
+  .empty{text-align:center;color:#999;padding:30px 0}
+  .zapFloat{position:fixed;bottom:16px;right:16px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;z-index:15;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
-<div class="topbar">🔥 FRETE GRÁTIS acima de R$ 199 • 10% OFF no PIX</div>
-<header><h1>MAVYRO</h1><p>LUXO • ESTILO • EXCLUSIVIDADE</p></header>
-<div class="search"><input id="busca" oninput="filtrar()" type="text" placeholder="🔍 Buscar... ex: relógio, tênis, perfume"></div>
+
+<header>
+  <h1>MAVYRO<span>SHOP</span></h1>
+  <button id="cartBtn" onclick="toggleCart(true)">🛒 Carrinho (<span id="cartCount">0</span>)</button>
+</header>
+
+<div class="banner">🔥 FRETE GRÁTIS acima de R$ 199 • Pix ou Cartão • Envio para todo o Brasil</div>
+
 <div class="cats">
-<button class="active" onclick="filtrarCat('todos',this)">Todos</button>
-<button onclick="filtrarCat('relogio',this)">⌚ Relógios</button>
-<button onclick="filtrarCat('tenis',this)">👟 Tênis</button>
-<button onclick="filtrarCat('moda',this)">👕 Moda</button>
-<button onclick="filtrarCat('acessorio',this)">🕶️ Acessórios</button>
-<button onclick="filtrarCat('perfume',this)">🌸 Perfumes</button>
-<button onclick="filtrarCat('eletronico',this)">🎧 Eletrônicos</button>
-</div>
-<div class="banner"><h2>BLACK FRIDAY<br>MAVYRO</h2><p>Até 60% OFF + Frete Grátis</p><span class="badge">✅ ENVIO PARA TODO O BRASIL</span><br><a href="#produtos">VER TODOS OS PRODUTOS</a></div>
-
-<div class="sec">🔥 Mais Vendidos</div>
-<div class="grid" id="produtos">
-
-<div class="card" data-cat="relogio" data-nome="relógio luxo dourado masculino"><span class="off">-50%</span><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"><h3>Relógio Luxo Dourado</h3><div class="old">R$ 599,90</div><div class="price">R$ 299,90</div><div class="pix">ou R$ 269,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20o%20Relógio%20Luxo%20Dourado%20R$299,90">Comprar</a></div>
-<div class="card" data-cat="relogio" data-nome="relógio smart watch"><span class="off">-50%</span><img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500"><h3>Smartwatch Ultra</h3><div class="old">R$ 459,90</div><div class="price">R$ 229,90</div><div class="pix">ou R$ 206,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20o%20Smartwatch%20Ultra%20R$229,90">Comprar</a></div>
-<div class="card" data-cat="relogio" data-nome="relógio preto couro"><img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500"><h3>Relógio Couro Preto</h3><div class="old">R$ 399,90</div><div class="price">R$ 199,90</div><div class="pix">ou R$ 179,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20o%20Relógio%20Couro%20Preto%20R$199,90">Comprar</a></div>
-<div class="card" data-cat="relogio" data-nome="relógio prata feminino"><img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500"><h3>Relógio Prata Feminino</h3><div class="old">R$ 349,90</div><div class="price">R$ 179,90</div><div class="pix">ou R$ 161,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20o%20Relógio%20Prata%20Feminino%20R$179,90">Comprar</a></div>
-
-<div class="card" data-cat="tenis" data-nome="tênis esportivo vermelho nike"><span class="off">-50%</span><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"><h3>Tênis Esportivo Vermelho</h3><div class="old">R$ 499,90</div><div class="price">R$ 249,90</div><div class="pix">ou R$ 224,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20o%20Tênis%20Vermelho%20R$249,90">Comprar</a></div>
-<div class="card" data-cat="tenis" data-nome="tênis branco casual"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500"><h3>Tênis Casual Branco</h3><div class="old">R$ 399,90</div><div class="price">R$ 219,90</div><div class="pix">ou R$ 197,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20o%20Tênis%20Casual%20Branco%20R$219,90">Comprar</a></div>
-<div class="card" data-cat="tenis" data-nome="tênis preto running"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=500"><h3>Tênis Running Preto</h3><div class="old">R$ 459,90</div><div class="price">R$ 239,90</div><div class="pix">ou R$ 215,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20o%20Tênis%20Running%20Preto%20R$239,90">Comprar</a></div>
-<div class="card" data-cat="tenis" data-nome="tênis jordan basquete"><span class="off">-40%</span><img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500"><h3>Tênis Street Jordan Style</h3><div class="old">R$ 599,90</div><div class="price">R$ 359,90</div><div class="pix">ou R$ 323,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20o%20Tênis%20Jordan%20Style%20R$359,90">Comprar</a></div>
-
-<div class="card" data-cat="moda" data-nome="mochila premium"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"><h3>Mochila Premium</h3><div class="old">R$ 379,90</div><div class="price">R$ 189,90</div><div class="pix">ou R$ 170,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20a%20Mochila%20Premium%20R$189,90">Comprar</a></div>
-<div class="card" data-cat="moda" data-nome="jaqueta couro"><span class="off">-45%</span><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500"><h3>Jaqueta de Couro</h3><div class="old">R$ 699,90</div><div class="price">R$ 389,90</div><div class="pix">ou R$ 350,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20a%20Jaqueta%20de%20Couro%20R$389,90">Comprar</a></div>
-<div class="card" data-cat="moda" data-nome="camisa social branca"><img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500"><h3>Camisa Social Branca</h3><div class="old">R$ 199,90</div><div class="price">R$ 119,90</div><div class="pix">ou R$ 107,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20a%20Camisa%20Social%20R$119,90">Comprar</a></div>
-<div class="card" data-cat="moda" data-nome="boné premium"><img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=500"><h3>Boné Premium</h3><div class="old">R$ 199,90</div><div class="price">R$ 99,90</div><div class="pix">ou R$ 89,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20o%20Boné%20Premium%20R$99,90">Comprar</a></div>
-<div class="card" data-cat="moda" data-nome="camiseta oversized preta"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"><h3>Camiseta Oversized Preta</h3><div class="old">R$ 129,90</div><div class="price">R$ 79,90</div><div class="pix">ou R$ 71,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20a%20Camiseta%20Oversized%20R$79,90">Comprar</a></div>
-<div class="card" data-cat="moda" data-nome="calça jeans"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=500"><h3>Calça Jeans Slim</h3><div class="old">R$ 249,90</div><div class="price">R$ 149,90</div><div class="pix">ou R$ 134,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20a%20Calça%20Jeans%20R$149,90">Comprar</a></div>
-
-<div class="card" data-cat="acessorio" data-nome="óculos de sol"><span class="off">-50%</span><img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500"><h3>Óculos de Sol Luxo</h3><div class="old">R$ 299,90</div><div class="price">R$ 149,90</div><div class="pix">ou R$ 134,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20o%20Óculos%20de%20Sol%20R$149,90">Comprar</a></div>
-<div class="card" data-cat="acessorio" data-nome="corrente ouro"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500"><h3>Corrente Dourada</h3><div class="old">R$ 199,90</div><div class="price">R$ 89,90</div><div class="pix">ou R$ 80,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20a%20Corrente%20Dourada%20R$89,90">Comprar</a></div>
-<div class="card" data-cat="acessorio" data-nome="carteira couro"><img src="https://images.unsplash.com/photo-1627123424574-724758594e93?w=500"><h3>Carteira Couro Premium</h3><div class="old">R$ 159,90</div><div class="price">R$ 79,90</div><div class="pix">ou R$ 71,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20a%20Carteira%20Couro%20R$79,90">Comprar</a></div>
-<div class="card" data-cat="acessorio" data-nome="cinto couro"><img src="https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=500"><h3>Cinto Couro Masculino</h3><div class="old">R$ 129,90</div><div class="price">R$ 69,90</div><div class="pix">ou R$ 62,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20o%20Cinto%20Couro%20R$69,90">Comprar</a></div>
-
-<div class="card" data-cat="perfume" data-nome="perfume masculino importado"><span class="off">-40%</span><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=500"><h3>Perfume Masculino 100ml</h3><div class="old">R$ 299,90</div><div class="price">R$ 179,90</div><div class="pix">ou R$ 161,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20o%20Perfume%20Masculino%20R$179,90">Comprar</a></div>
-<div class="card" data-cat="perfume" data-nome="perfume feminino floral"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=500"><h3>Perfume Feminino Floral 100ml</h3><div class="old">R$ 279,90</div><div class="price">R$ 169,90</div><div class="pix">ou R$ 152,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20o%20Perfume%20Feminino%20R$169,90">Comprar</a></div>
-
-<div class="card" data-cat="eletronico" data-nome="fone bluetooth"><span class="off">-55%</span><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"><h3>Fone Bluetooth Premium</h3><div class="old">R$ 299,90</div><div class="price">R$ 129,90</div><div class="pix">ou R$ 116,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20o%20Fone%20Bluetooth%20R$129,90">Comprar</a></div>
-<div class="card" data-cat="eletronico" data-nome="airpods"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500"><h3>AirPods Pro Style</h3><div class="old">R$ 399,90</div><div class="price">R$ 159,90</div><div class="pix">ou R$ 143,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20o%20AirPods%20Pro%20R$159,90">Comprar</a></div>
-<div class="card" data-cat="eletronico" data-nome="caixa som bluetooth"><img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"><h3>Caixa de Som Bluetooth</h3><div class="old">R$ 349,90</div><div class="price">R$ 189,90</div><div class="pix">ou R$ 170,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20a%20Caixa%20de%20Som%20R$189,90">Comprar</a></div>
-<div class="card" data-cat="eletronico" data-nome="carregador power bank"><img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=500"><h3>Power Bank 20000mAh</h3><div class="old">R$ 199,90</div><div class="price">R$ 109,90</div><div class="pix">ou R$ 98,91 no PIX</div><a href="https://wa.me/5571993923598?text=Quero%20o%20Power%20Bank%20R$109,90">Comprar</a></div>
-
+  <button class="active" onclick="filterCat('todos',this)">Todos</button>
+  <button onclick="filterCat('eletronicos',this)">Eletrônicos</button>
+  <button onclick="filterCat('moda',this)">Moda</button>
+  <button onclick="filterCat('beleza',this)">Beleza</button>
+  <button onclick="filterCat('acessorios',this)">Acessórios</button>
 </div>
 
-<div class="info">
-<div><b>📦 ENTREGA</b>Todo o Brasil<br>2 a 7 dias úteis</div>
-<div><b>💳 PAGAMENTO</b>Pix • Cartão<br>10% OFF no Pix</div>
-<div><b>🔒 SEGURANÇA</b>Compra segura<br>pelo WhatsApp</div>
+<div class="grid" id="products"></div>
+
+<a class="zapFloat" href="https://wa.me/5571993923598?text=Oi%20MAVYROSHOP!%20Quero%20saber%20mais%20sobre%20os%20produtos" target="_blank">💬</a>
+
+<div id="overlay" onclick="toggleCart(false)"></div>
+<div id="cartDrawer">
+  <div class="cartHead"><b>Seu Carrinho</b><button onclick="toggleCart(false)" style="border:none;background:none;font-size:20px">✕</button></div>
+  <div class="cartItems" id="cartItems"></div>
+  <div class="cartFoot">
+    <div class="totalRow"><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div>
+    <div class="totalRow"><span>Frete</span><span id="frete">R$ 0,00</span></div>
+    <div class="totalRow big"><span>Total</span><span id="total">R$ 0,00</span></div>
+    <div id="freteMsg" style="font-size:12px;color:green;margin-top:4px"></div>
+    <button class="payBtn payPix" onclick="checkoutPix()">💳 PAGAR AGORA COM PIX / CARTÃO</button>
+    <button class="payBtn payZap" onclick="checkoutZap()">Finalizar pelo WhatsApp</button>
+    <p style="font-size:11px;color:#888;text-align:center">Pagamento seguro • Seus dados protegidos<br>WhatsApp: (71) 99392-3598</p>
+  </div>
 </div>
 
-<footer>
-<b style="color:#d4af37;font-size:20px">MAVYRO</b><br>
-© 2026 MAVYRO - Todos os direitos reservados<br>
-<a href="https://instagram.com/mavyroshop">📸 Instagram: @mavyroshop</a><br>
-📍 Salvador - BA<br>
-WhatsApp: (71) 99392-3598<br>
-📦 Entrega rápida • 💳 Pix e Cartão • 🔒 Compra Segura
-</footer>
-<a class="wpp" href="https://wa.me/5571993923598?text=Olá!%20Vim%20pelo%20site%20MAVYRO%20e%20quero%20comprar">💬 FALAR NO WHATSAPP</a>
 <script>
-function filtrar(){
-let t=document.getElementById('busca').value.toLowerCase();
-document.querySelectorAll('.card').forEach(c=>{c.style.display=c.dataset.nome.includes(t)?'block':'none'})
+const products = [
+  {id:1, name:"Fone Bluetooth Pro", cat:"eletronicos", price:129.90, old:199.90, img:"https://via.placeholder.com/300x300?text=Fone"},
+  {id:2, name:"Smartwatch Ultra", cat:"eletronicos", price:229.90, old:349.90, img:"https://via.placeholder.com/300x300?text=Smartwatch"},
+  {id:3, name:"Tênis Casual Premium", cat:"moda", price:229.90, old:329.90, img:"https://via.placeholder.com/300x300?text=Tenis"},
+  {id:4, name:"Relógio Dourado Luxo", cat:"acessorios", price:299.90, old:399.90, img:"https://via.placeholder.com/300x300?text=Relogio"},
+  {id:5, name:"Perfume Importado 100ml", cat:"beleza", price:179.90, old:259.90, img:"https://via.placeholder.com/300x300?text=Perfume"},
+  {id:6, name:"Power Bank 20000mAh", cat:"eletronicos", price:109.90, old:159.90, img:"https://via.placeholder.com/300x300?text=PowerBank"},
+  {id:7, name:"Boné Premium", cat:"moda", price:99.90, old:149.90, img:"https://via.placeholder.com/300x300?text=Bone"},
+  {id:8, name:"Corrente Dourada", cat:"acessorios", price:89.90, old:129.90, img:"https://via.placeholder.com/300x300?text=Corrente"},
+  {id:9, name:"Camiseta Oversized", cat:"moda", price:79.90, old:119.90, img:"https://via.placeholder.com/300x300?text=Camiseta"},
+  {id:10, name:"Caixa de Som Bluetooth", cat:"eletronicos", price:189.90, old:269.90, img:"https://via.placeholder.com/300x300?text=Caixa+Som"},
+];
+let cart = [];
+let currentFilter = 'todos';
+function renderProducts(){
+  const grid = document.getElementById('products');
+  grid.innerHTML = '';
+  products.filter(p=> currentFilter==='todos' || p.cat===currentFilter).forEach(p=>{
+    grid.innerHTML += `
+    <div class="card">
+      <img src="${p.img}">
+      <div class="cat">${p.cat}</div>
+      <h3>${p.name}</h3>
+      <div class="old">De R$ ${p.old.toFixed(2).replace('.',',')}</div>
+      <div class="price">R$ ${p.price.toFixed(2).replace('.',',')}</div>
+      <button class="add" onclick="addToCart(${p.id})">+ Adicionar</button>
+    </div>`;
+  });
 }
-function filtrarCat(cat,btn){
-document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
-document.querySelectorAll('.card').forEach(c=>{c.style.display=(cat==='todos'||c.dataset.cat===cat)?'block':'none'})
+function filterCat(cat, btn){
+  currentFilter = cat;
+  document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); renderProducts();
 }
+function addToCart(id){
+  const found = cart.find(i=>i.id===id);
+  if(found) found.qty++; else cart.push({id, qty:1});
+  renderCart(); toggleCart(true);
+}
+function changeQty(id, delta){
+  const item = cart.find(i=>i.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty<=0) cart = cart.filter(i=>i.id!==id);
+  renderCart();
+}
+function renderCart(){
+  const box = document.getElementById('cartItems');
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').innerText = count;
+  if(cart.length===0){ box.innerHTML = '<div class="empty">Seu carrinho está vazio<br>Adicione um produto 👆</div>'; }
+  else{
+    box.innerHTML = '';
+    cart.forEach(ci=>{
+      const p = products.find(x=>x.id===ci.id);
+      box.innerHTML += `<div class="item"><img src="${p.img}"><div class="item-info"><b>${p.name}</b><div>R$ ${p.price.toFixed(2).replace('.',',')}</div><div class="qty"><button onclick="changeQty(${p.id},-1)">-</button><span>${ci.qty}</span><button onclick="changeQty(${p.id},1)">+</button></div></div></div>`;
+    });
+  }
+  const sub = cart.reduce((s,ci)=> s + products.find(p=>p.id===ci.id).price * ci.qty, 0);
+  const frete = sub===0 ? 0 : (sub>=199 ? 0 : 19.90);
+  const total = sub + frete;
+  document.getElementById('subtotal').innerText = 'R$ ' + sub.toFixed(2).replace('.',',');
+  document.getElementById('frete').innerText = frete===0 ? 'GRÁTIS' : 'R$ ' + frete.toFixed(2).replace('.',',');
+  document.getElementById('total').innerText = 'R$ ' + total.toFixed(2).replace('.',',');
+  document.getElementById('freteMsg').innerText = sub>=199 ? '🎉 Você ganhou FRETE GRÁTIS!' : sub>0 ? `Faltam R$ ${(199-sub).toFixed(2).replace('.',',')} para frete grátis` : '';
+}
+function toggleCart(open){
+  document.getElementById('cartDrawer').classList.toggle('open', open);
+  document.getElementById('overlay').classList.toggle('show', open);
+}
+function checkoutPix(){
+  if(cart.length===0){ alert('Adicione um produto primeiro'); return; }
+  const seuLinkMercadoPago = "https://link.mercadopago.com.br/mavyroshop";
+  window.open(seuLinkMercadoPago, '_blank');
+}
+function checkoutZap(){
+  if(cart.length===0){ alert('Adicione um produto primeiro'); return; }
+  let msg = "Olá MAVYROSHOP! Quero comprar:%0A";
+  cart.forEach(ci=>{ const p=products.find(x=>x.id===ci.id); msg += `- ${p.name} x${ci.qty} = R$ ${(p.price*ci.qty).toFixed(2)}%0A`; });
+  msg += `Total: ${document.getElementById('total').innerText}`;
+  window.open("https://wa.me/5571993923598?text="+msg, "_blank");
+}
+renderProducts(); renderCart();
 </script>
 </body>
 </html>
