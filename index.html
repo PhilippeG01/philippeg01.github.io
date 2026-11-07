@@ -6,35 +6,66 @@
 <title>MAVYRO - Luxo & Estilo</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#000;color:#fff}
-header{background:#000;padding:20px;text-align:center;border-bottom:1px solid #c9a227}
+body{background:#000;color:#fff;padding-bottom:80px}
+header{background:#000;padding:22px 15px;text-align:center;border-bottom:1px solid #c9a227;position:sticky;top:0;z-index:10}
 header h1{font-size:42px;letter-spacing:8px;color:#d4af37}
-header p{color:#aaa;letter-spacing:3px;font-size:12px}
-.search{padding:20px;text-align:center}
-.search input{width:90%;max-width:500px;padding:14px;border-radius:25px;border:1px solid #d4af37;background:#111;color:#fff;outline:none;font-size:16px}
-.banner{background:linear-gradient(90deg,#d4af37,#000);padding:40px 20px;text-align:center}
-.banner h2{font-size:28px;color:#fff}
-.banner p{margin:10px 0;color:#eee}
-.banner a{display:inline-block;background:#fff;color:#000;padding:12px 25px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:20px}
-.card{background:#111;border:1px solid #222;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:15px}
+header p{color:#aaa;letter-spacing:3px;font-size:11px;margin-top:4px}
+.search{padding:18px;text-align:center}
+.search input{width:92%;max-width:500px;padding:14px 18px;border-radius:25px;border:1px solid #d4af37;background:#111;color:#fff;outline:none;font-size:16px}
+.cats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 15px}
+.cats button{background:#111;border:1px solid #333;color:#fff;padding:9px 16px;border-radius:20px}
+.cats button.active{background:#d4af37;color:#000;border-color:#d4af37;font-weight:bold}
+.banner{background:linear-gradient(90deg,#d4af37,#7a5c00);padding:38px 20px;text-align:center;margin:18px 15px;border-radius:18px}
+.banner h2{font-size:28px}
+.banner p{margin:10px 0;color:#fff}
+.banner a{display:inline-block;background:#fff;color:#000;padding:12px 25px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px}
+.card{background:#111;border:1px solid #222;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:14px}
 .card img{width:100%;height:180px;object-fit:cover}
-.card h3{margin:10px 0 5px;font-size:16px}
-.card p{color:#d4af37;font-weight:bold;font-size:18px}
-.card button{background:#d4af37;border:none;padding:10px 20px;border-radius:20px;font-weight:bold;margin-top:10px}
-footer{text-align:center;padding:30px;color:#888;font-size:13px}
+.card h3{margin:10px 8px 5px;font-size:15px;min-height:38px}
+.card .old{color:#777;text-decoration:line-through;font-size:13px}
+.card .price{color:#d4af37;font-weight:bold;font-size:18px}
+.card a{display:inline-block;background:#d4af37;color:#000;text-decoration:none;padding:10px 20px;border-radius:20px;font-weight:bold;margin-top:10px}
+.badge{background:#25D366;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;display:inline-block;margin-top:6px}
+footer{text-align:center;padding:30px 15px;color:#888;font-size:13px;line-height:1.7}
+footer a{color:#d4af37;text-decoration:none}
+.wpp{position:fixed;bottom:15px;left:15px;right:15px;background:#25D366;color:#fff;text-align:center;padding:15px;border-radius:30px;font-weight:bold;text-decoration:none;font-size:17px;box-shadow:0 5px 20px rgba(0,0,0,.5);z-index:20}
 </style>
 </head>
 <body>
 <header><h1>MAVYRO</h1><p>LUXO • ESTILO • EXCLUSIVIDADE</p></header>
-<div class="search"><input type="text" placeholder="🔍 Buscar produto..."></div>
-<div class="banner"><h2>COLEÇÃO NOVA</h2><p>Até 50% OFF + Frete Grátis</p><a href="#">VER COLEÇÃO</a></div>
-<div class="grid">
-<div class="card"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"><h3>Relógio Luxo Dourado</h3><p>R$ 299,90</p><button>Comprar</button></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"><h3>Mochila Premium</h3><p>R$ 189,90</p><button>Comprar</button></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500"><h3>Óculos de Sol</h3><p>R$ 149,90</p><button>Comprar</button></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"><h3>Tênis Esportivo</h3><p>R$ 249,90</p><button>Comprar</button></div>
+<div class="search"><input id="busca" oninput="filtrar()" type="text" placeholder="🔍 Buscar produto... Ex: relógio"></div>
+<div class="cats">
+<button class="active" onclick="filtrarCat('todos',this)">Todos</button>
+<button onclick="filtrarCat('relogio',this)">Relógios</button>
+<button onclick="filtrarCat('moda',this)">Moda</button>
+<button onclick="filtrarCat('acessorio',this)">Acessórios</button>
 </div>
-<footer>© 2026 MAVYRO - Todos os direitos reservados<br>WhatsApp: (71) 99999-9999</footer>
+<div class="banner"><h2>COLEÇÃO NOVA</h2><p>Até 50% OFF + Frete Grátis</p><span class="badge">✅ ENVIO PARA TODO O BRASIL</span><br><a href="#produtos">VER COLEÇÃO</a></div>
+<div class="grid" id="produtos">
+<div class="card" data-cat="relogio" data-nome="relógio luxo dourado"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"><h3>Relógio Luxo Dourado</h3><div class="old">R$ 599,90</div><div class="price">R$ 299,90</div><a href="https://wa.me/5571999999999?text=Quero%20o%20Relógio%20Luxo%20Dourado%20por%20R$299,90">Comprar</a></div>
+<div class="card" data-cat="moda" data-nome="mochila premium"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"><h3>Mochila Premium</h3><div class="old">R$ 379,90</div><div class="price">R$ 189,90</div><a href="https://wa.me/5571999999999?text=Quero%20a%20Mochila%20Premium%20por%20R$189,90">Comprar</a></div>
+<div class="card" data-cat="acessorio" data-nome="óculos de sol"><img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500"><h3>Óculos de Sol</h3><div class="old">R$ 299,90</div><div class="price">R$ 149,90</div><a href="https://wa.me/5571999999999?text=Quero%20o%20Óculos%20de%20Sol%20por%20R$149,90">Comprar</a></div>
+<div class="card" data-cat="moda" data-nome="tênis esportivo"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"><h3>Tênis Esportivo</h3><div class="old">R$ 499,90</div><div class="price">R$ 249,90</div><a href="https://wa.me/5571999999999?text=Quero%20o%20Tênis%20Esportivo%20por%20R$249,90">Comprar</a></div>
+<div class="card" data-cat="relogio" data-nome="relógio smart"><img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500"><h3>Relógio Smart</h3><div class="old">R$ 459,90</div><div class="price">R$ 229,90</div><a href="https://wa.me/5571999999999?text=Quero%20o%20Relógio%20Smart%20por%20R$229,90">Comprar</a></div>
+<div class="card" data-cat="acessorio" data-nome="boné"><img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=500"><h3>Boné Premium</h3><div class="old">R$ 199,90</div><div class="price">R$ 99,90</div><a href="https://wa.me/5571999999999?text=Quero%20o%20Boné%20Premium%20por%20R$99,90">Comprar</a></div>
+</div>
+<footer>
+<b style="color:#d4af37;font-size:18px">MAVYRO</b><br>
+© 2026 MAVYRO - Todos os direitos reservados<br>
+<a href="https://instagram.com/mavyro">📸 Instagram: @mavyro</a><br>
+📦 Entrega rápida • 💳 Pix e Cartão • 🔒 Compra Segura
+</footer>
+<a class="wpp" href="https://wa.me/5571993923598?text=Olá!%20Vim%20pelo%20site%20MAVYRO">💬 FALAR NO WHATSAPP</a>
+<script>
+function filtrar(){
+let t=document.getElementById('busca').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{c.style.display=c.dataset.nome.includes(t)?'block':'none'})
+}
+function filtrarCat(cat,btn){
+document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+document.querySelectorAll('.card').forEach(c=>{c.style.display=(cat==='todos'||c.dataset.cat===cat)?'block':'none'})
+}
+</script>
 </body>
 </html>
